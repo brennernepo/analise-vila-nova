@@ -386,6 +386,23 @@ function renderProbabilities() {
   else renderSimpleModel();
 }
 
+// Confronto real do Vila Nova no mata-mata (Art. 13), quando a simulação o traz.
+function renderPlayoffTie() {
+  const tie = (SIM.mata_mata || []).find(item => [item.melhor, item.pior].includes(SIM.time));
+  if (!tie) return;
+  const rival = tie.melhor === SIM.time ? tie.pior : tie.melhor;
+  const legs = tie.jogos.map(game => game.status === 'finished'
+    ? `${game.mandante} ${game.gols_mandante} × ${game.gols_visitante} ${game.visitante}`
+    : `${game.mandante} × ${game.visitante} (${game.data ? formatDate(game.data) : 'a definir'})`).join('; ');
+  const aggregate = `${tie.gols[SIM.time]} × ${tie.gols[rival]}`;
+  if (tie.classificado === SIM.time) {
+    $('probabilityIntro').textContent = `Acesso confirmado: o Vila Nova venceu o mata-mata contra o ${rival} (${aggregate} no agregado) e garantiu uma das quatro vagas na Série A.`;
+  } else if (tie.classificado) {
+    $('probabilityIntro').textContent = `O Vila Nova foi eliminado no mata-mata pelo ${rival} (${aggregate} no agregado) e segue na Série B.`;
+  }
+  $('accessDetail').innerHTML = `Mata-mata contra o ${rival}: ${legs}. Agregado: <b>${aggregate}</b>.`;
+}
+
 function renderSimulation() {
   const team = SIM.resumo;
   const clubs = SIM.clubes;
@@ -416,6 +433,7 @@ function renderSimulation() {
   $('relegationBar').style.width = `${Math.max(team.rebaixamento * 100, .5)}%`;
   const range = SIM.faixa_acesso;
   $('accessDetail').innerHTML = `Sobem direto o 1º e o 2º; do 3º ao 6º há mata-mata por mais duas vagas, com vantagem para o 3º e o 4º. Variantes do modelo dão entre <b>${simPercent(range.min)} e ${simPercent(range.max)}</b>.`;
+  renderPlayoffTie();
   $('playoffDetail').innerHTML = `Terminar entre os seis primeiros garante ao menos a vaga no mata-mata do acesso.`;
   $('relegationDetail').innerHTML = `O ${zoneLine.posicao}º colocado, primeiro da zona de rebaixamento, tem <b>${zoneLine.pontos} pontos</b>.`;
 
@@ -798,7 +816,8 @@ async function loadCsv() {
       if (!response.ok) return;
       csvText = await response.text();
     }
-    const rows = parseCsv(csvText);
+    // Os jogos do mata-mata não entram na campanha dos pontos corridos; aparecem no bloco de chances.
+    const rows = parseCsv(csvText).filter(row => row.fase !== 'mata-mata');
     const records = rows.filter(row => row.status === 'finished' && ['V','E','D'].includes(row.resultado));
     if (!records.length) return;
     // Campo vazio vira NaN (e não 0), para a análise por tempo ignorar placares ausentes.

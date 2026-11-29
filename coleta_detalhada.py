@@ -211,6 +211,12 @@ def espn_status(tipo):
     return "live" if tipo.get("state") == "in" else "scheduled"
 
 
+def espn_fase(evento):
+    """Pontos corridos ou mata-mata do acesso (a ESPN chama de "Promotion Playoffs")."""
+    nome = (evento.get("seasonType") or {}).get("name", "")
+    return "mata-mata" if "playoff" in nome.casefold() else "pontos"
+
+
 def espn_placar(score):
     if isinstance(score, dict):
         score = score.get("displayValue")
@@ -287,6 +293,7 @@ def coletar_espn():
             "id_jogo": f"espn_{evento['id']}",
             "data": inicio.astimezone(BRASILIA).date().isoformat(),
             "status": status,
+            "fase": espn_fase(evento),
             "em_casa": casa["team"]["id"] == ESPN_VILA_NOVA_ID,
             "mandante": casa["team"]["displayName"],
             "visitante": fora["team"]["displayName"],
@@ -318,12 +325,13 @@ def coletar_espn():
 # 1C. TODOS OS JOGOS DA LIGA (base da simulação do campeonato)
 # =========================================================
 
-def linha_liga(id_jogo, data, status, mandante, visitante, gols_mandante, gols_visitante):
+def linha_liga(id_jogo, data, status, mandante, visitante, gols_mandante, gols_visitante, fase="pontos"):
     encerrado = status == "finished"
     return {
         "id_jogo": id_jogo,
         "data": data,
         "status": status,
+        "fase": fase,
         "mandante": NOMES.get(mandante, mandante),
         "visitante": NOMES.get(visitante, visitante),
         "gols_mandante": gols_mandante if encerrado else None,
@@ -361,6 +369,7 @@ def liga_espn():
             lados["away"]["team"]["displayName"],
             espn_placar(lados["home"].get("score")),
             espn_placar(lados["away"].get("score")),
+            espn_fase(evento),
         ))
     return jogos
 
@@ -423,6 +432,7 @@ def montar_linha(jogo):
         "id_jogo": jogo["id_jogo"],
         "data": jogo["data"],
         "status": jogo["status"],
+        "fase": jogo.get("fase", "pontos"),
         "adversario": NOMES.get(adversario, adversario),
         "mando": "Casa" if jogo["em_casa"] else "Fora",
         "gols_vila_nova": gols_vn,

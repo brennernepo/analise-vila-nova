@@ -1,13 +1,13 @@
 // Gerado por simulacao.py. Para atualizar, rode o script novamente em vez de editar este arquivo.
 window.VILA_NOVA_SIMULACAO = {
-  "gerado_em": "2026-11-13",
-  "recorte": "2026-11-12",
+  "gerado_em": "2026-11-28",
+  "recorte": "2026-11-14",
   "simulacoes": 100000,
-  "semente": 20261112,
+  "semente": 20261114,
   "base_curta": false,
-  "erro_mc_acesso": 0.0014,
-  "jogos_disputados": 373,
-  "jogos_restantes": 7,
+  "erro_mc_acesso": 0.0,
+  "jogos_disputados": 380,
+  "jogos_restantes": 0,
   "regulamento": "REC Série B 2026 da CBF, Arts. 5, 12 e 13",
   "desempate": [
     "pontos",
@@ -20,65 +20,65 @@ window.VILA_NOVA_SIMULACAO = {
   "modelo": {
     "descricao": "Poisson com forças de ataque e defesa por clube e vantagem de mando, estimadas com encolhimento",
     "encolhimento": 8,
-    "vantagem_mando": 1.311,
+    "vantagem_mando": 1.317,
     "validacao": {
-      "0.5": -1.0105,
-      "1": -1.0099,
-      "2": -1.0091,
-      "3": -1.0084,
-      "5": -1.0077,
-      "8": -1.0073,
-      "12": -1.0078,
-      "20": -1.0099,
-      "35": -1.0151,
-      "60": -1.0225
+      "0.5": -1.0074,
+      "1": -1.007,
+      "2": -1.0064,
+      "3": -1.006,
+      "5": -1.0055,
+      "8": -1.0054,
+      "12": -1.0061,
+      "20": -1.0087,
+      "35": -1.0144,
+      "60": -1.0224
     }
   },
   "sensibilidade": [
     {
       "variante": "principal (encolhimento 8)",
-      "acesso": 0.7063,
-      "acesso_direto": 0.1385
+      "acesso": 1.0,
+      "acesso_direto": 0.0
     },
     {
       "variante": "encolhimento fraco (1)",
-      "acesso": 0.7155,
-      "acesso_direto": 0.1309
+      "acesso": 1.0,
+      "acesso_direto": 0.0
     },
     {
       "variante": "encolhimento forte (30)",
-      "acesso": 0.6956,
-      "acesso_direto": 0.146
+      "acesso": 1.0,
+      "acesso_direto": 0.0
     },
     {
       "variante": "peso maior para jogos recentes (meia-vida de 60 dias)",
-      "acesso": 0.683,
-      "acesso_direto": 0.1422
+      "acesso": 1.0,
+      "acesso_direto": 0.0
     }
   ],
   "faixa_acesso": {
-    "min": 0.683,
-    "max": 0.7155
+    "min": 1.0,
+    "max": 1.0
   },
   "liga": {
-    "aproveitamento_mandante": 0.538,
-    "aproveitamento_visitante": 0.3744,
-    "diferenca_pp": 16.4
+    "aproveitamento_mandante": 0.5395,
+    "aproveitamento_visitante": 0.3737,
+    "diferenca_pp": 16.6
   },
   "cortes": {
     "segundo": {
-      "p10": 68,
-      "mediana": 70,
+      "p10": 71,
+      "mediana": 71,
       "p90": 71
     },
     "sexto": {
-      "p10": 59,
+      "p10": 61,
       "mediana": 61,
       "p90": 61
     },
     "primeiro_rebaixado": {
-      "p10": 40,
-      "mediana": 41,
+      "p10": 43,
+      "mediana": 43,
       "p90": 43
     }
   },
@@ -87,42 +87,36 @@ window.VILA_NOVA_SIMULACAO = {
     "time": "Vila Nova",
     "posicao": 3,
     "pontos": 66,
-    "jogos": 37,
+    "jogos": 38,
     "vitorias": 19,
-    "saldo": 15,
-    "pontos_medios": 67.2,
+    "saldo": 14,
+    "pontos_medios": 66.0,
     "titulo": 0.0,
-    "acesso_direto": 0.1385,
+    "acesso_direto": 0.0,
     "g6": 1.0,
-    "acesso_playoff": 0.5678,
-    "acesso": 0.7063,
+    "acesso_playoff": 1.0,
+    "acesso": 1.0,
     "rebaixamento": 0.0
   },
   "pontos_finais": {
     "p10": 66,
-    "mediana": 67,
-    "p90": 69,
+    "mediana": 66,
+    "p90": 66,
     "cobertura": 1.0
   },
   "pontos_dist": {
-    "66": 0.41799,
-    "67": 0.29363,
-    "69": 0.28838
+    "66": 1.0
   },
   "curva_top2": {
-    "66": 0.0,
-    "67": 0.0,
-    "69": 0.4802
+    "66": 0.0
   },
   "curva_g6": {
-    "66": 1.0,
-    "67": 1.0,
-    "69": 1.0
+    "66": 1.0
   },
   "posicoes": [
     0.0,
-    0.1385,
-    0.8615,
+    0.0,
+    1.0,
     0.0,
     0.0,
     0.0,
@@ -141,26 +135,81 @@ window.VILA_NOVA_SIMULACAO = {
     0.0,
     0.0
   ],
-  "proximos_jogos": [
+  "proximos_jogos": [],
+  "mata_mata": [
     {
-      "data": "2026-11-14",
-      "adversario": "Fortaleza",
-      "mando": "Fora",
-      "vitoria": 0.2903,
-      "empate": 0.2927,
-      "derrota": 0.417
+      "melhor": "Fortaleza",
+      "pior": "Criciúma",
+      "jogos": [
+        {
+          "data": "2026-11-22",
+          "mandante": "Criciúma",
+          "visitante": "Fortaleza",
+          "status": "finished",
+          "gols_mandante": 1,
+          "gols_visitante": 0
+        },
+        {
+          "data": "2026-11-28",
+          "mandante": "Fortaleza",
+          "visitante": "Criciúma",
+          "status": "finished",
+          "gols_mandante": 2,
+          "gols_visitante": 0
+        }
+      ],
+      "pontos": {
+        "Fortaleza": 3,
+        "Criciúma": 3
+      },
+      "gols": {
+        "Fortaleza": 2,
+        "Criciúma": 1
+      },
+      "classificado": "Fortaleza"
+    },
+    {
+      "melhor": "Vila Nova",
+      "pior": "Atlético Goianiense",
+      "jogos": [
+        {
+          "data": "2026-11-22",
+          "mandante": "Atlético Goianiense",
+          "visitante": "Vila Nova",
+          "status": "finished",
+          "gols_mandante": 1,
+          "gols_visitante": 1
+        },
+        {
+          "data": "2026-11-27",
+          "mandante": "Vila Nova",
+          "visitante": "Atlético Goianiense",
+          "status": "finished",
+          "gols_mandante": 2,
+          "gols_visitante": 0
+        }
+      ],
+      "pontos": {
+        "Vila Nova": 4,
+        "Atlético Goianiense": 1
+      },
+      "gols": {
+        "Vila Nova": 3,
+        "Atlético Goianiense": 1
+      },
+      "classificado": "Vila Nova"
     }
   ],
   "clubes": [
     {
       "time": "Novorizontino",
       "posicao": 1,
-      "pontos": 70,
-      "jogos": 37,
-      "vitorias": 20,
-      "saldo": 34,
-      "pontos_medios": 71.5,
-      "titulo": 0.8408,
+      "pontos": 73,
+      "jogos": 38,
+      "vitorias": 21,
+      "saldo": 35,
+      "pontos_medios": 73.0,
+      "titulo": 1.0,
       "acesso_direto": 1.0,
       "g6": 1.0,
       "acesso_playoff": 0.0,
@@ -170,116 +219,101 @@ window.VILA_NOVA_SIMULACAO = {
     {
       "time": "Juventude",
       "posicao": 2,
-      "pontos": 68,
-      "jogos": 37,
-      "vitorias": 19,
-      "saldo": 23,
-      "pontos_medios": 69.9,
-      "titulo": 0.1592,
-      "acesso_direto": 0.8615,
+      "pontos": 71,
+      "jogos": 38,
+      "vitorias": 20,
+      "saldo": 25,
+      "pontos_medios": 71.0,
+      "titulo": 0.0,
+      "acesso_direto": 1.0,
       "g6": 1.0,
-      "acesso_playoff": 0.1032,
-      "acesso": 0.9648,
+      "acesso_playoff": 0.0,
+      "acesso": 1.0,
       "rebaixamento": 0.0
     },
     {
       "time": "Vila Nova",
       "posicao": 3,
       "pontos": 66,
-      "jogos": 37,
+      "jogos": 38,
       "vitorias": 19,
-      "saldo": 15,
-      "pontos_medios": 67.2,
-      "titulo": 0.0,
-      "acesso_direto": 0.1385,
-      "g6": 1.0,
-      "acesso_playoff": 0.5678,
-      "acesso": 0.7063,
-      "rebaixamento": 0.0
-    },
-    {
-      "time": "Criciúma",
-      "posicao": 4,
-      "pontos": 62,
-      "jogos": 37,
-      "vitorias": 18,
-      "saldo": 7,
-      "pontos_medios": 63.2,
+      "saldo": 14,
+      "pontos_medios": 66.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 1.0,
-      "acesso_playoff": 0.4935,
-      "acesso": 0.4935,
+      "acesso_playoff": 1.0,
+      "acesso": 1.0,
       "rebaixamento": 0.0
     },
     {
       "time": "Fortaleza",
-      "posicao": 5,
-      "pontos": 62,
-      "jogos": 37,
-      "vitorias": 16,
-      "saldo": 11,
-      "pontos_medios": 63.5,
+      "posicao": 4,
+      "pontos": 65,
+      "jogos": 38,
+      "vitorias": 17,
+      "saldo": 12,
+      "pontos_medios": 65.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 1.0,
-      "acesso_playoff": 0.5065,
-      "acesso": 0.5065,
+      "acesso_playoff": 1.0,
+      "acesso": 1.0,
       "rebaixamento": 0.0
     },
     {
-      "time": "CRB",
-      "posicao": 6,
-      "pontos": 58,
-      "jogos": 37,
-      "vitorias": 17,
+      "time": "Criciúma",
+      "posicao": 5,
+      "pontos": 62,
+      "jogos": 38,
+      "vitorias": 18,
       "saldo": 6,
-      "pontos_medios": 59.9,
+      "pontos_medios": 62.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
-      "g6": 0.6803,
-      "acesso_playoff": 0.2254,
-      "acesso": 0.2254,
-      "rebaixamento": 0.0
-    },
-    {
-      "time": "Goiás",
-      "posicao": 7,
-      "pontos": 58,
-      "jogos": 37,
-      "vitorias": 17,
-      "saldo": -2,
-      "pontos_medios": 59.0,
-      "titulo": 0.0,
-      "acesso_direto": 0.0,
-      "g6": 0.1372,
-      "acesso_playoff": 0.0374,
-      "acesso": 0.0374,
+      "g6": 1.0,
+      "acesso_playoff": 0.0,
+      "acesso": 0.0,
       "rebaixamento": 0.0
     },
     {
       "time": "Atlético Goianiense",
-      "posicao": 8,
-      "pontos": 58,
-      "jogos": 37,
-      "vitorias": 15,
-      "saldo": 10,
-      "pontos_medios": 59.6,
+      "posicao": 6,
+      "pontos": 61,
+      "jogos": 38,
+      "vitorias": 16,
+      "saldo": 11,
+      "pontos_medios": 61.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
-      "g6": 0.1825,
-      "acesso_playoff": 0.0662,
-      "acesso": 0.0662,
+      "g6": 1.0,
+      "acesso_playoff": 0.0,
+      "acesso": 0.0,
       "rebaixamento": 0.0
     },
     {
-      "time": "Operário-PR",
-      "posicao": 9,
-      "pontos": 57,
+      "time": "CRB",
+      "posicao": 7,
+      "pontos": 59,
       "jogos": 38,
-      "vitorias": 16,
-      "saldo": 1,
-      "pontos_medios": 57.0,
+      "vitorias": 17,
+      "saldo": 6,
+      "pontos_medios": 59.0,
+      "titulo": 0.0,
+      "acesso_direto": 0.0,
+      "g6": 0.0,
+      "acesso_playoff": 0.0,
+      "acesso": 0.0,
+      "rebaixamento": 0.0
+    },
+    {
+      "time": "Goiás",
+      "posicao": 8,
+      "pontos": 58,
+      "jogos": 38,
+      "vitorias": 17,
+      "saldo": -5,
+      "pontos_medios": 58.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,
@@ -289,12 +323,27 @@ window.VILA_NOVA_SIMULACAO = {
     },
     {
       "time": "Sport",
+      "posicao": 9,
+      "pontos": 58,
+      "jogos": 38,
+      "vitorias": 15,
+      "saldo": 11,
+      "pontos_medios": 58.0,
+      "titulo": 0.0,
+      "acesso_direto": 0.0,
+      "g6": 0.0,
+      "acesso_playoff": 0.0,
+      "acesso": 0.0,
+      "rebaixamento": 0.0
+    },
+    {
+      "time": "Operário-PR",
       "posicao": 10,
-      "pontos": 55,
-      "jogos": 37,
-      "vitorias": 14,
-      "saldo": 8,
-      "pontos_medios": 56.7,
+      "pontos": 57,
+      "jogos": 38,
+      "vitorias": 16,
+      "saldo": 1,
+      "pontos_medios": 57.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,
@@ -321,10 +370,10 @@ window.VILA_NOVA_SIMULACAO = {
       "time": "Botafogo-SP",
       "posicao": 12,
       "pontos": 51,
-      "jogos": 37,
+      "jogos": 38,
       "vitorias": 14,
-      "saldo": 6,
-      "pontos_medios": 51.9,
+      "saldo": 4,
+      "pontos_medios": 51.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,
@@ -351,10 +400,10 @@ window.VILA_NOVA_SIMULACAO = {
       "time": "Cuiabá",
       "posicao": 14,
       "pontos": 47,
-      "jogos": 37,
+      "jogos": 38,
       "vitorias": 11,
-      "saldo": 2,
-      "pontos_medios": 48.0,
+      "saldo": 1,
+      "pontos_medios": 47.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,
@@ -380,32 +429,32 @@ window.VILA_NOVA_SIMULACAO = {
     {
       "time": "Ceará",
       "posicao": 16,
-      "pontos": 43,
-      "jogos": 37,
+      "pontos": 44,
+      "jogos": 38,
       "vitorias": 11,
       "saldo": -9,
-      "pontos_medios": 43.9,
+      "pontos_medios": 44.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,
       "acesso_playoff": 0.0,
       "acesso": 0.0,
-      "rebaixamento": 0.1972
+      "rebaixamento": 0.0
     },
     {
       "time": "Avaí",
       "posicao": 17,
-      "pontos": 40,
-      "jogos": 37,
-      "vitorias": 11,
-      "saldo": -12,
-      "pontos_medios": 41.4,
+      "pontos": 43,
+      "jogos": 38,
+      "vitorias": 12,
+      "saldo": -10,
+      "pontos_medios": 43.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,
       "acesso_playoff": 0.0,
       "acesso": 0.0,
-      "rebaixamento": 0.8028
+      "rebaixamento": 1.0
     },
     {
       "time": "Londrina",
@@ -426,10 +475,10 @@ window.VILA_NOVA_SIMULACAO = {
       "time": "América Mineiro",
       "posicao": 19,
       "pontos": 29,
-      "jogos": 37,
+      "jogos": 38,
       "vitorias": 8,
-      "saldo": -28,
-      "pontos_medios": 30.3,
+      "saldo": -30,
+      "pontos_medios": 29.0,
       "titulo": 0.0,
       "acesso_direto": 0.0,
       "g6": 0.0,

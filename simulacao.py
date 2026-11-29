@@ -61,6 +61,11 @@ PESO_MANDO_BASE_CURTA = 10.0
 def carregar_jogos():
     jogos = pd.read_csv(ARQUIVO_JOGOS, encoding="utf-8-sig")
     jogos["data"] = pd.to_datetime(jogos["data"], errors="coerce")
+    # Os jogos do mata-mata (Art. 13) ficam fora da tabela e entram só na decisão do acesso.
+    if "fase" not in jogos:
+        jogos["fase"] = "pontos"
+    mata_mata = jogos[jogos["fase"] == "mata-mata"].copy()
+    jogos = jogos[jogos["fase"] != "mata-mata"].copy()
     times = sorted(set(jogos["mandante"]) | set(jogos["visitante"]))
     indice = {nome: i for i, nome in enumerate(times)}
 
@@ -89,7 +94,13 @@ def carregar_jogos():
     disputados = set(zip(encerrados["casa"], encerrados["fora"]))
     restantes = np.array([(c, f) for c in range(len(times)) for f in range(len(times))
                           if c != f and (c, f) not in disputados], dtype=int).reshape(-1, 2)
-    return jogos, times, encerrados, restantes
+
+    estranhos = set(mata_mata["mandante"]) | set(mata_mata["visitante"])
+    if estranhos - set(times):
+        raise SystemExit(f"Mata-mata com clubes fora da base: {', '.join(sorted(estranhos - set(times)))}")
+    mata_mata["casa"] = mata_mata["mandante"].map(indice)
+    mata_mata["fora"] = mata_mata["visitante"].map(indice)
+    return jogos, times, encerrados, restantes, mata_mata
 
 
 def classificacao(n_times, encerrados):
@@ -242,7 +253,10 @@ def sortear_placar(acumulada, rng, n):
     return indices // (MAX_GOLS + 1), indices % (MAX_GOLS + 1)
 
 
-def simular(theta, n_times, tabela, encerrados, restantes, rng, n):
+def simular(theta, n_times, tabela, encerrados, restantes, rng, n, mata_mata_disputado=()):
+    """mata_mata_disputado: jogos do mata-mata já encerrados, como (mandante, visitante,
+    gols do mandante, gols do visitante). Onde o confronto simulado for o real, eles
+    substituem os placares sorteados."""
     pontos = np.tile(tabela["P"], (n, 1))
     vitorias = np.tile(tabela["V"], (n, 1))
     saldo = np.tile(tabela["GP"] - tabela["GC"], (n, 1))
@@ -319,6 +333,11 @@ def simular(theta, n_times, tabela, encerrados, restantes, rng, n):
         melhor, pior = ordem[:, melhor_pos], ordem[:, pior_pos]
         ida_pior, ida_melhor = jogo(pior, melhor)
         volta_melhor, volta_pior = jogo(melhor, pior)
+        for c, f, x, y in mata_mata_disputado:
+            ida = (pior == c) & (melhor == f)
+            ida_pior[ida], ida_melhor[ida] = x, y
+            volta = (melhor == c) & (pior == f)
+            volta_melhor[volta], volta_pior[volta] = x, y
         classificado = np.where(ida_pior + volta_pior > ida_melhor + volta_melhor, pior, melhor)
         acesso[linhas, classificado] = True
         acesso_playoff[linhas, classificado] = True
@@ -356,11 +375,17 @@ def curva(pontos_finais, evento):
 
 
 def main():
-    jogos, times, encerrados, restantes = carregar_jogos()
+    jogos, times, encerrados, restantes, mata_mata = carregar_jogos()
     n_times = len(times)
     checagens = conferir_base(jogos, times, encerrados, restantes)
     tabela = classificacao(n_times, encerrados)
     print(f"Clubes: {n_times} | jogos disputados: {len(encerrados)} | restantes: {len(restantes)}")
+    mm_encerrados = mata_mata[mata_mata["status"] == "finished"]
+    mata_mata_disputado = [(int(c), int(f), int(x), int(y)) for c, f, x, y in
+                           zip(mm_encerrados["casa"], mm_encerrados["fora"],
+                               mm_encerrados["gols_mandante"], mm_encerrados["gols_visitante"])]
+    if len(mata_mata):
+        print(f"Mata-mata: {len(mm_encerrados)} de {len(mata_mata)} jogos encerrados")
 
     lam, validacao = escolher_lambda(encerrados, n_times)
     base_curta = not validacao
@@ -373,7 +398,8 @@ def main():
     recorte = encerrados["data"].max()
     semente = int(recorte.strftime("%Y%m%d"))
     rng = np.random.default_rng(semente)
-    pontos, posicao, acesso, acesso_playoff = simular(theta, n_times, tabela, encerrados, restantes, rng, SIMULACOES)
+    pontos, posicao, acesso, acesso_playoff = simular(theta, n_times, tabela, encerrados, restantes, rng, SIMULACOES,
+                                                      mata_mata_disputado)
     checagens.update({f"soma_{k}": v for k, v in conferir_simulacao(posicao, acesso, n_times).items()})
 
     vn = times.index(TIME)
@@ -388,7 +414,8 @@ def main():
     for nome, parametros in variantes:
         theta_v = ajustar(encerrados, n_times, parametros["lam"], parametros.get("pesos"), mando_prior)
         _, posicao_v, acesso_v, _ = simular(theta_v, n_times, tabela, encerrados, restantes,
-                                            np.random.default_rng(semente + len(sensibilidade)), SIMULACOES_SENSIBILIDADE)
+                                            np.random.default_rng(semente + len(sensibilidade)), SIMULACOES_SENSIBILIDADE,
+                                            mata_mata_disputado)
         sensibilidade.append({"variante": nome, "acesso": round(float(acesso_v[:, vn].mean()), 4),
                               "acesso_direto": round(float((posicao_v[:, vn] < ZONA_DIRETA).mean()), 4)})
     faixa = [item["acesso"] for item in sensibilidade]
@@ -411,6 +438,34 @@ def main():
             "acesso": round(float(acesso[:, i].mean()), 4),
             "rebaixamento": round(float((posicao[:, i] >= n_times - ZONA_REBAIXAMENTO).mean()), 4),
         })
+
+    # Confrontos reais do mata-mata, com o classificado pelo Art. 13 quando os dois jogos acabaram.
+    posicao_final = {times[i]: p for p, i in enumerate(ordem_atual, start=1)}
+    confrontos_mm = []
+    pares = [tuple(sorted(par)) for par in zip(mata_mata["mandante"], mata_mata["visitante"])]
+    for par in dict.fromkeys(pares):
+        legs = mata_mata[[p == par for p in pares]]
+        melhor, pior = sorted(par, key=posicao_final.get)
+        resumo_mm = {"melhor": melhor, "pior": pior, "jogos": [], "pontos": {melhor: 0, pior: 0}, "gols": {melhor: 0, pior: 0}}
+        for _, j in legs.sort_values("data").iterrows():
+            encerrado = j["status"] == "finished"
+            resumo_mm["jogos"].append({
+                "data": j["data"].date().isoformat() if pd.notna(j["data"]) else None,
+                "mandante": j["mandante"], "visitante": j["visitante"], "status": j["status"],
+                "gols_mandante": int(j["gols_mandante"]) if encerrado else None,
+                "gols_visitante": int(j["gols_visitante"]) if encerrado else None,
+            })
+            if encerrado:
+                gm, gv = int(j["gols_mandante"]), int(j["gols_visitante"])
+                resumo_mm["gols"][j["mandante"]] += gm
+                resumo_mm["gols"][j["visitante"]] += gv
+                resumo_mm["pontos"][j["mandante"]] += 3 * (gm > gv) + (gm == gv)
+                resumo_mm["pontos"][j["visitante"]] += 3 * (gv > gm) + (gm == gv)
+        decidido = len(restantes) == 0 and len(legs) == 2 and (legs["status"] == "finished").all()
+        p, g = resumo_mm["pontos"], resumo_mm["gols"]
+        venceu_pior = (p[pior], g[pior] - g[melhor]) > (p[melhor], g[melhor] - g[pior])
+        resumo_mm["classificado"] = (pior if venceu_pior else melhor) if decidido else None
+        confrontos_mm.append(resumo_mm)
 
     datas = {(j["mandante"], j["visitante"]): j["data"].date().isoformat()
              for _, j in jogos[jogos["status"] != "finished"].iterrows() if pd.notna(j["data"])}
@@ -478,6 +533,7 @@ def main():
         "curva_g6": curva(finais_vn, posicao[:, vn] < ZONA_PLAYOFF),
         "posicoes": [round(float((posicao[:, vn] == p).mean()), 4) for p in range(n_times)],
         "proximos_jogos": jogos_vn,
+        "mata_mata": confrontos_mm,
         "clubes": clubes,
         "checagens": checagens,
     }
